@@ -7,6 +7,6 @@ O esquema utilizado para a criação do projeto foi 'ASP.Net Web Application', e
 
 | New Project | Web API - Empty |
 | --- | --- |
-| ![New Project](https://github.com/Vitor-Xavier/WebApiExemple/blob/master/Images/NewProject.png) | ![WebAPI](https://github.com/Vitor-Xavier/WebApiExemple/blob/master/Images/WebAPI.png) |
+| ![New Project](https://github.com/Vitor-Xavier/DemoWebApi/blob/master/Images/NewProject.png) | ![WebAPI](https://github.com/Vitor-Xavier/DemoWebApi/blob/master/Images/WebAPI.png) |
 
 Também é possível alterar o caminho de acesso aos métodos, restringir o tipo de dado para parâmetros, definir o tipo de requisição que deverá ser realizada, disponíveis na documentação oficial da Microsoft [Route Constraints](https://docs.microsoft.com/en-us/aspnet/web-api/overview/web-api-routing-and-actions/attribute-routing-in-web-api-2), assim como estabelecer valores padrão ou parâmetros opcionais.
