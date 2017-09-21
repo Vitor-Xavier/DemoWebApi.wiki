@@ -137,4 +137,15 @@ namespace TesteOAuth
 }
 ```
 
+Por fim, para testar o funcionamento do OAuth2 faça um requisição para o endpoint /Token com o seguinte body em formato raw, aplicando as regras de autenticação implementadas
+
+```
+username=[usuario]&password=[senha]&grant_type=password
+```
+
+Com o token obtido realize a requisição ao recurso protegido adicionando o header
+
+```
+Authorization: Bearer [Token obtido de /Token]
+```
 Fonte: <http://www.leonardohofling.com/blog/web-api-adicionando-autenticacao-oauth/>
