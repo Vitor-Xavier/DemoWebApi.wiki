@@ -8,6 +8,34 @@ Em versões mais recentes não é necessário configuração adicional, porém c
 ```C#
 [assembly: PreApplicationStartMethod(typeof(SwaggerConfig), "Register")]
 ```
+
+Além disso para exibir os comentários e ser capaz de carregar a página com a documentação, é necessário especificar o caminho do arquivo que será gerado com a descrição da API, para realizar essa configuração altere a classe SwaggerConfig.cs para que esteja semelhante ao bloco abaixo, e habilite nas propriedades do projeto o arquivo xml de documentação conforme imagem de Propriedades.
+```C#
+public static void Register()
+        {
+            var thisAssembly = typeof(SwaggerConfig).Assembly;
+
+            GlobalConfiguration.Configuration
+                .EnableSwagger(c =>
+                {
+                    c.SingleApiVersion("v1", "API veterinário.");
+                    c.IncludeXmlComments(GetXmlCommentsPath());
+                })
+                .EnableSwaggerUi(c =>
+                {
+                    c.DisableValidator();
+                });
+        }
+
+        protected static string GetXmlCommentsPath()
+        {
+            return System.String.Format(@"{0}\bin\Swagger.XML", System.AppDomain.CurrentDomain.BaseDirectory);
+        }
+```
+
+Botão direito em [Nome do projeto] -> Propriedades - > Build
+![Properties](https://github.com/Vitor-Xavier/DemoWebApi/blob/master/Images/Properties.png)
+
 Feito isso basta executar o projeto e este á deve estar funcionando, porém a página inicial ainda não possui nenhum redirecionamento para a Swagger UI, e para que fazer isso é necessário modificar o arquivo WebApiConfig.cs em App_Start, alterando para o 'config.Routes.MapHttpRoute' definido para o seguinte.
 ```C#
 config.Routes.MapHttpRoute(
