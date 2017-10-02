@@ -8,7 +8,7 @@ Para utilizar os recursos do Entity Framework é necessário adicionar o pacote 
 
 ### Configuração
 
-Após instalar o pacote é necessário adicionar uma conexão de dados para que o Entity possa visualizar o banco de dados e realizar suas operações, assim no arquivo Web.config adicione uma connection string conforme trecho de código a seguir, e insira o providerName para o banco utilizado e indique ao final da connectionString que o EntityFramework utilizará essa conexão 'MultipleActiveResultSets=True;App=EntityFramework', neste exemplo será utilizado o padrão Code First e o banco de dados SQL Server, porém existem demais técnicas para se trabalhar com este framework.
+Após instalar o pacote é necessário adicionar uma conexão de dados para que o Entity possa visualizar o banco de dados e realizar suas operações, assim no arquivo Web.config adicione uma connection string conforme trecho de código a seguir, e insira o providerName para o banco utilizado e indique ao final da connectionString que o EntityFramework utilizará essa conexão 'MultipleActiveResultSets=True;App=EntityFramework', neste exemplo será utilizado o padrão Code First e o banco de dados SQL Server, porém existem demais técnicas para se trabalhar com este framework, tutorial sobre esse padrão e convenções disponíveis em [Code First](https://msdn.microsoft.com/pt-br/library/hh972463.aspx).
 
 ```
 <configuration>
