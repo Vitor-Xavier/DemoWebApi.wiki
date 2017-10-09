@@ -55,11 +55,13 @@ namespace TesteOAuth.Context
 ## Entity Framework (PostgreSQL)
 
 Para utilizar os recursos co Entity Framework com o PostgreSQL existem algumas diferenças cruciais durante a configuração da conexão e provedores de acesso, sendo assim os pacotes necessários para criar a conexão são:
-```
+
 [Entity Framework](https://www.nuget.org/packages/EntityFramework/6.1.2)
+
 [Npgsql](https://www.nuget.org/packages/Npgsql/)
-[Provider](https://www.nuget.org/packages/EntityFramework/6.1.2)
-```
+
+[Entity Framework 6 Provider](https://www.nuget.org/packages/EntityFramework/6.1.2)
+
 
 ### Configuração
 Já que para a conexão com o PostgreSQL a única diferença é o provedor de acesso aos dados o possível esquema público utilizado como padrão no PostgreSQL, sendo que os demais detalhes do mapeamento não se alteram somente a parte de configurações e pacotes será abordada do o PostgreSQL.
