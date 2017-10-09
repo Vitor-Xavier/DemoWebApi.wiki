@@ -51,3 +51,48 @@ namespace TesteOAuth.Context
     }
 }
 ```
+
+## Entity Framework (PostgreSQL)
+
+Para utilizar os recursos co Entity Framework com o PostgreSQL existem algumas diferenças cruciais durante a configuração da conexão e provedores de acesso, sendo assim os pacotes necessários para criar a conexão são:
+```
+[Entity Framework](https://www.nuget.org/packages/EntityFramework/6.1.2)
+[Npgsql](https://www.nuget.org/packages/Npgsql/)
+[Provider](https://www.nuget.org/packages/EntityFramework/6.1.2)
+```
+
+### Configuração
+Já que para a conexão com o PostgreSQL a única diferença é o provedor de acesso aos dados o possível esquema público utilizado como padrão no PostgreSQL, sendo que os demais detalhes do mapeamento não se alteram somente a parte de configurações e pacotes será abordada do o PostgreSQL.
+
+Na classe de configurações, Web.config, é necessário configurar além da connection string configurar o provedor de conexão aos dados e referencia-lo para ser utilizado pelo Entity Framework também através de um provedor para o que seja possível o mapeamento. Crie o provedor de acesso a ser utilizado para a conexão com o banco.
+´´´
+<system.data>
+	<DbProviderFactories>
+	  <remove invariant="Npgsql" />
+	  <add name="Npgsql Data Provider" invariant="Npgsql" description="Data Provider for PostgreSQL" type="Npgsql.NpgsqlFactory, Npgsql" />
+	</DbProviderFactories>
+</system.data>
+´´´
+
+Ainda em Web.config, dentro da tag providers, criada após instalar o pacote do Entity Framework adicione o provedor do PostgreSQL nas referências do Entity Framework, que irá fornecer o meio de conexão para o banco de dados.
+```
+<provider invariantName="Npgsql" type="Npgsql.NpgsqlServices, EntityFramework6.Npgsql" />
+```
+
+Por fim a connection string, que segue modelo padrão para conexões ao PostgreSQL, somente deve ser adicionado o nome do provedor para Npgsql, com isso as alterações na classe Web.config estão encerradas para a conexão de dados.
+```
+<connectionStrings>
+    <add name="LOCALDB" connectionString="User ID=postgres;Password=senha123;Host=localhost;Port=5432;Database=BDTESTEAPI;Pooling=true;" providerName="Npgsql" />
+</connectionStrings>
+```
+
+O PostgreSQL utiliza o esquema publico como padrão, diferente do Entity Framework, portanto caso o banco de dados esteja operando em tal modo altere a classe de contexto do banco de dados adicionando o seguinte método que alterar o esquema padrão para o público.
+```C#
+protected override void OnModelCreating(DbModelBuilder modelBuilder)
+{
+	// PostgreSQL uses the public schema by default - not dbo.
+	modelBuilder.HasDefaultSchema("public");
+	base.OnModelCreating(modelBuilder);
+}
+
+```
